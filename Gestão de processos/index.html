@@ -210,6 +210,20 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:10px 20px 24p
  .tag-mini{font-size:8px;padding:1px 4px;line-height:1.1}
 }
 
+/* Documentação integrada nas Configurações */
+.doc-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:10px}
+.doc-card{border:1px solid var(--line);border-radius:10px;padding:13px 15px;background:#fafbfd}
+.doc-card h4{margin:0 0 8px;font-size:13.5px;color:#141414;display:flex;align-items:center;gap:6px}
+.doc-card ul,.doc-card ol{margin:6px 0 0;padding-left:18px;font-size:12.5px;line-height:1.5;color:#334155}
+.doc-card li{margin-bottom:5px}
+.doc-card code{background:#eef2f8;padding:1px 5px;border-radius:4px;font-size:11.5px;color:#141414}
+.doc-card p{margin:4px 0 6px;font-size:12.5px;line-height:1.5;color:#334155}
+.doc-tag{display:inline-block;padding:1px 7px;border-radius:99px;font-size:10px;font-weight:700;text-transform:uppercase;background:var(--brand-soft);color:#73520b;border:1px solid #e5c24c}
+.doc-table{width:100%;min-width:0;border-collapse:collapse;font-size:12px;margin-top:6px}
+.doc-table th,.doc-table td{padding:6px 8px;border:1px solid var(--line);text-align:left}
+.doc-table th{background:#f1f3f7;font-size:10.5px}
+@media(max-width:850px){.doc-grid{grid-template-columns:1fr}}
+
 /* Relatórios - Filtros avançados e por coluna */
 .report-filter-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:12px}
 .report-filter-grid .field-highlight label{color:var(--blue);font-weight:750}
@@ -690,6 +704,110 @@ tr.col-filter-row th{background:#faf8f0;padding:6px 7px;border-bottom:2px solid 
     </div>
    </div>
    <div id="storesConfigList" class="config-grid"></div>
+  </div>
+
+  <div class="panel" id="docsPanel">
+   <div class="panel-head">
+    <div>
+     <h3>Documentação e Guia de Uso</h3>
+     <p class="muted" style="margin:2px 0 0;font-size:12px">Manual passo a passo e referência técnica pesquisável do sistema.</p>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+     <input id="docSearchInput" placeholder="Pesquisar na documentação (ex.: comissão, A4, backup, Supabase)..." style="width:290px">
+     <select id="docCategoryFilter" style="width:auto;min-width:155px">
+      <option value="all">Todas as seções</option>
+      <option value="usuario">Guia do Usuário</option>
+      <option value="tecnica">Documentação Técnica</option>
+     </select>
+    </div>
+   </div>
+   <div id="docCardsContainer" class="doc-grid">
+    <div class="doc-card" data-doc-cat="usuario">
+     <h4><span class="doc-tag">Usuário</span> 1. Acesso e Sincronização</h4>
+     <ol>
+      <li><strong>Login:</strong> Informe e-mail e senha da conta compartilhada e clique em <em>Entrar no sistema</em>. Use o botão <em>Ver</em> para conferir a senha.</li>
+      <li><strong>Indicador de status (topo direito):</strong> <strong>Verde</strong> (sincronizado), <strong>Amarelo</strong> (salvando/sincronizando) ou <strong>Vermelho</strong> (sem internet/conflito).</li>
+      <li><strong>Atualização manual:</strong> Clique em <em>↻ Atualizar</em> para buscar alterações feitas por outros computadores.</li>
+      <li><strong>Sair:</strong> Clique em <em>Sair</em> ao encerrar o expediente.</li>
+     </ol>
+    </div>
+
+    <div class="doc-card" data-doc-cat="usuario">
+     <h4><span class="doc-tag">Usuário</span> 2. Visão Geral (Dashboard)</h4>
+     <ul>
+      <li>Use o seletor de período (<em>Todo o período</em>, <em>Este mês</em>, <em>Mês anterior</em> ou <em>Últimos 30 dias</em>).</li>
+      <li>Os cartões (<em>Cadastrados</em>, <em>Aguardando entrada</em>, <em>No DETRAN</em>, <em>Concluídos</em> e <em>Devolvidos</em>) são clicáveis e abrem a aba <strong>Processos</strong> já filtrada.</li>
+      <li><strong>Tempo médio DETRAN:</strong> média de dias corridos entre entrada e saída dos processos concluídos.</li>
+     </ul>
+    </div>
+
+    <div class="doc-card" data-doc-cat="usuario">
+     <h4><span class="doc-tag">Usuário</span> 3. Cadastro de Processos e Comissões</h4>
+     <ul>
+      <li><strong>Obrigatórios:</strong> <em>Data de recebimento</em> e <em>Chassi</em>.</li>
+      <li><strong>Placa:</strong> Aceita padrão antigo (<code>ABC1234</code>) ou Mercosul (<code>ABC1D23</code>) com alerta de duplicidade em processos ativos.</li>
+      <li><strong>Recibo:</strong> Calcula automaticamente 30 dias corridos (<em>No prazo</em>, <em>Próximo do vencimento</em>, <em>Vence hoje</em> ou <em>Vencido</em>).</li>
+      <li><strong>Regra financeira (Obrigação):</strong> Valor &ge; <code>R$ 990,00</code> ajusta para <code>R$ 460,00</code> (com comissão); &lt; <code>R$ 990,00</code> ajusta para <code>R$ 430,00</code> (sem comissão).</li>
+      <li><strong>Outros tipos de cobrança:</strong> Comissão aplicada quando valor &ge; piso definido em Configurações (padrão <code>R$ 890,00</code>).</li>
+      <li><strong>Status automático:</strong> Preencher <em>Data de saída</em> muda para <em>Concluído</em>. Ao marcar <em>Devolvido</em>, o motivo é obrigatório.</li>
+     </ul>
+    </div>
+
+    <div class="doc-card" data-doc-cat="usuario">
+     <h4><span class="doc-tag">Usuário</span> 4. Vistorias Pendentes e Relatórios</h4>
+     <ul>
+      <li><strong>Vistorias:</strong> Categorias <em>Veículos com problemas</em>, <em>Vistorias pendentes</em> e <em>Veículos vendidos</em> (troca <em>Observações</em> por <em>Vendedor</em>). Prazo de 30 dias.</li>
+      <li><strong>Relatórios:</strong> Filtros por recebimento, pagamento, status, <em>Mais filtros</em> e filtros diretos no cabeçalho das colunas.</li>
+      <li><strong>Exportação CSV:</strong> Compatível com Excel (separador <code>;</code> e codificação UTF-8).</li>
+      <li><strong>Impressão / PDF:</strong> Aba <strong>Vistorias</strong> sai em <strong>A4 Retrato</strong>; aba <strong>Relatórios</strong> sai em <strong>A4 Paisagem</strong>; ambas com margens de <strong>1,0 cm</strong> e entrelinhas simples (<code>1.15</code>).</li>
+     </ul>
+    </div>
+
+    <div class="doc-card" data-doc-cat="usuario">
+     <h4><span class="doc-tag">Usuário</span> 5. Histórico e Backup</h4>
+     <ul>
+      <li><strong>Histórico:</strong> Registra data, usuário, ação e detalhes do que foi alterado em cada processo ou vistoria.</li>
+      <li><strong>Backup JSON:</strong> Recomendado baixar regularmente. O sistema alerta após <strong>7 dias</strong> sem backup ou <strong>15 alterações</strong>.</li>
+      <li><strong>Limpeza da base:</strong> Baixa automaticamente um backup JSON antes de limpar processos, vistorias e histórico, mantendo lojas, vendedores e serviços.</li>
+     </ul>
+    </div>
+
+    <div class="doc-card" data-doc-cat="tecnica">
+     <h4><span class="doc-tag">Técnica</span> 6. Arquitetura e Stack</h4>
+     <ul>
+      <li><strong>Frontend:</strong> SPA em HTML5, CSS3 e JavaScript puro (<code>index.html</code>), sem etapa de build.</li>
+      <li><strong>Backend / BaaS:</strong> <strong>Supabase</strong> (PostgreSQL + Auth + Realtime + RPC) via <code>@supabase/supabase-js@2</code>.</li>
+      <li><strong>Configuração:</strong> Arquivo <code>supabase-config.js</code> define <code>url</code>, <code>anonKey</code> (chave pública), <code>defaultEmail</code> e <code>syncPollIntervalMs</code> (<code>30000</code> ms).</li>
+      <li><strong>Cache local:</strong> <code>localStorage</code> armazena <code>gestao_despachante_v1</code> e <code>gestao_despachante_v1_sync_meta</code>.</li>
+     </ul>
+    </div>
+
+    <div class="doc-card" data-doc-cat="tecnica">
+     <h4><span class="doc-tag">Técnica</span> 7. Estrutura de Dados (<code>app_state</code>)</h4>
+     <p>Estado armazenado na tabela <code>app_state</code> (<code>id = 'main'</code>) com colunas <code>state</code> (JSONB), <code>version</code> e <code>updated_at</code>:</p>
+     <table class="doc-table">
+      <thead><tr><th>Chave</th><th>Tipo</th><th>Conteúdo</th></tr></thead>
+      <tbody>
+       <tr><td><code>processes</code></td><td>Array</td><td>Processos, datas DETRAN, valores, comissão, multa e devolução.</td></tr>
+       <tr><td><code>vistorias</code></td><td>Array</td><td>Veículos em problemas, pendentes e vendidos.</td></tr>
+       <tr><td><code>history</code></td><td>Array</td><td>Trilha de auditoria (usuário, data, ação e diff).</td></tr>
+       <tr><td><code>settings</code></td><td>Object</td><td><code>stores</code>, <code>serviceTypes</code> e <code>commissionMin</code>.</td></tr>
+       <tr><td><code>meta</code></td><td>Object</td><td><code>lastBackupAt</code> e <code>changesSinceBackup</code>.</td></tr>
+      </tbody>
+     </table>
+    </div>
+
+    <div class="doc-card" data-doc-cat="tecnica">
+     <h4><span class="doc-tag">Técnica</span> 8. Sincronização, Concorrência e Segurança</h4>
+     <ul>
+      <li><strong>Controle Otimista:</strong> <code>StorageRepo.commit()</code> chama a RPC <code>save_app_state(p_state, p_expected_version)</code>. Se houver conflito, reverte o snapshot local e abre o modal de conflito.</li>
+      <li><strong>Realtime + Polling:</strong> Escuta canal <code>app_state_live_sync</code> e executa <code>checkVersionLightweight()</code> a cada 30s ou ao retornar o foco à aba.</li>
+      <li><strong>Proteção de Chave:</strong> <code>validateSupabaseConfig()</code> bloqueia o login se detectar uma chave JWT <code>service_role</code> em <code>supabase-config.js</code>.</li>
+      <li><strong>Impressão Dinâmica:</strong> <code>applyPrintPageConfig(orientation)</code> injeta <code>&lt;style id="dynamicPrintPage"&gt;</code> com <code>@page { size: A4 portrait|landscape; margin: 1cm; }</code> antes de <code>window.print()</code>.</li>
+     </ul>
+    </div>
+   </div>
+   <div id="docEmptyMsg" class="empty hidden">Nenhum tópico encontrado para a pesquisa informada.</div>
   </div>
  </section>
 </main>
@@ -3145,6 +3263,25 @@ function renderHistory(){
   :'<div class="empty">Nenhum registro encontrado no histórico.</div>';
 }
 $('historySearch').oninput=renderHistory;
+
+/* Pesquisa na documentação integrada (Configurações) */
+function filterDocs(){
+ const q=($('docSearchInput')?.value||'').toLowerCase().trim();
+ const cat=$('docCategoryFilter')?.value||'all';
+ const cards=document.querySelectorAll('#docCardsContainer .doc-card');
+ let visible=0;
+ cards.forEach(card=>{
+  const cardCat=card.dataset.docCat||'';
+  const matchCat=(cat==='all'||cardCat===cat);
+  const matchText=(!q||card.textContent.toLowerCase().includes(q));
+  const show=matchCat&&matchText;
+  card.classList.toggle('hidden',!show);
+  if(show)visible++;
+ });
+ $('docEmptyMsg')?.classList.toggle('hidden',visible>0);
+}
+if($('docSearchInput'))$('docSearchInput').addEventListener('input',filterDocs);
+if($('docCategoryFilter'))$('docCategoryFilter').addEventListener('change',filterDocs);
 
 /* ==========================================================================
    CONFIGURAÇÕES (COMISSÃO, SERVIÇOS, LOJAS/VENDEDORES, BACKUP)
